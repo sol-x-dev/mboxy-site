@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MboxY: an offline vault for passwords and PINs</title>
+<meta name="description" content="MboxY is a fully offline Android vault for passwords, card PINs and bank details. Its own PIN lock, no account, no cloud, no ads.">
+<meta name="theme-color" content="#14233a">
+<link rel="icon" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="34" height="34">MboxY</a>
+    <nav aria-label="Main">
+      <a href="#find">Search</a>
+      <a href="#remind">Reminders</a>
+      <a href="#features">Features</a>
+      <a href="#safe">Safety</a>
+      <a href="#faq">FAQ</a>
+      <a class="keep" href="mailto:soldev.support@gmail.com?subject=MboxY%20feedback">Email us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Every password and PIN, in one box that stays on your phone.</h1>
+      <p>MboxY is an offline vault for logins, card PINs, bank details and all the account numbers you can never remember. There is no account to create, no cloud and no ads.</p>
+      <div class="actions">
+        <a class="btn btn-brass" href="#phone">Try the demo</a>
+        <span class="btn btn-ghost" aria-disabled="true">Coming soon on Google Play</span>
+      </div>
+      <p class="fine">Android only for now. Made for people who would rather their bank PINs never touched a server.</p>
+    </div>
+
+    <div class="phone-wrap" id="phone">
+      <div class="phone" role="group" aria-label="Interactive demo of the MboxY app">
+        <div class="screen" id="screen">
+
+          <!-- lock -->
+          <section class="scr" id="s-lock" aria-label="PIN screen">
+            <h2 class="pin-title">MboxY</h2>
+            <p class="pin-msg" id="pin-msg" aria-live="polite">Enter any 4 to 6 digits</p>
+            <div class="dots" id="dots" aria-hidden="true"></div>
+            <div class="pad" id="pad">
+              <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+              <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+              <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+              <button type="button" data-k="del" aria-label="Delete">&#9003;</button><button type="button" data-k="0">0</button><button type="button" data-k="ok">OK</button>
+            </div>
+          </section>
+
+          <!-- home -->
+          <section class="scr" id="s-home" aria-label="Home screen" hidden>
+            <div class="bar"><span style="min-width:48px"></span><b>MboxY</b><button type="button" id="b-lock">Lock</button></div>
+            <div class="body">
+              <div class="mini">
+                <h4>Reminders</h4>
+                <div class="rem" id="rem">
+                  <p>Office laptop expires tomorrow ! Update before it does !!</p>
+                  <button type="button" class="tick" id="tick" aria-label="Mark as done">&#10003;</button>
+                </div>
+              </div>
+              <div class="tiles">
+                <button type="button" class="tile" data-open="work"><b>Work</b><span>3 parts</span></button>
+                <button type="button" class="tile" data-open="finance"><b>Finance</b><span>4 parts</span></button>
+                <button type="button" class="tile" data-open="apps"><b>Apps and sites</b><span>5 parts</span></button>
+                <button type="button" class="tile new" id="b-new">+ New section</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- card -->
+          <section class="scr" id="s-card" aria-label="Card screen" hidden>
+            <div class="bar"><button type="button" class="back" id="b-back" aria-label="Back">&#8249;</button><b id="card-section">Finance</b><span style="min-width:48px"></span></div>
+            <div class="body" id="card-body"></div>
+          </section>
+
+          <div class="dialog" id="dialog" hidden>
+            <div role="alertdialog" aria-label="Confirm">
+              <p>You sure it's done !?</p>
+              <button type="button" class="yes" id="d-yes">Yes</button><button type="button" id="d-no">No</button>
+            </div>
+          </div>
+          <div class="toast" id="toast" role="status"></div>
+        </div>
+      </div>
+      <p class="caption">A demo with sample data. Nothing you tap here is stored or sent anywhere.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="find">
+  <div class="wrap split">
+    <div>
+      <h2>Find it in a few letters.</h2>
+      <p class="lead">Open any part and start typing. Don't remember where the ICICI debit card PIN went? Type "ici" and see in a second whether it's there.</p>
+      <p>Everything lives as cards inside parts inside sections, so a search only ever looks where you already are.</p>
+    </div>
+    <div class="panel">
+      <label for="q" class="status" style="display:block;margin-top:0">Search the sample part</label>
+      <input id="q" class="search" type="search" placeholder="Try typing ici" autocomplete="off">
+      <div class="chips" aria-label="Quick tries">
+        <button type="button" class="chip" data-q="ici">ici</button>
+        <button type="button" class="chip" data-q="net">net</button>
+        <button type="button" class="chip" data-q="pin">pin</button>
+      </div>
+      <p class="status" id="qstatus" aria-live="polite"></p>
+      <ul class="results" id="results"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="section tight" id="remind">
+  <div class="wrap split">
+    <div class="panel">
+      <p class="status" style="margin-top:0">Remind me to change this password after</p>
+      <div class="days"><span id="dnum">30</span> <small>days</small></div>
+      <input id="range" class="range" type="range" min="7" max="120" value="30" aria-label="Days until the password expires">
+      <label class="check"><input type="checkbox" id="norem"> No reminder for this card</label>
+      <div class="when" id="when" aria-live="polite"></div>
+      <div class="notif" id="notif"><small>MboxY</small>Office laptop expires tomorrow ! Update before it does !!</div>
+    </div>
+    <div>
+      <h2>Passwords that expire won't catch you out.</h2>
+      <p class="lead">Many work and bank logins expire after 30 or 90 days. Pick any number from 7 to 120 when you save a card, and MboxY nudges you the day before.</p>
+      <p>Missed the notification? A Reminders box on the home screen keeps everything pending until you tick it off. Changed the password? Tick it, confirm, and the countdown starts again.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <h2>Built for the details that actually need remembering.</h2>
+    <p class="lead">A plain notepad can hold passwords. MboxY is shaped around how people really store them.</p>
+    <ul class="features">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <h3>Sections, parts and cards</h3>
+        <p>Group things the way you think: Finance, then ICICI, then the debit card PIN. Make as many sections and parts as you like.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M10 10v10"/></svg>
+        <h3>Tables that fit the data</h3>
+        <p>Every card is its own small table. Put one value on each side, or two or four on the right, and blur the secret rows until you tap Show.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+        <h3>Copy one value at a time</h3>
+        <p>A Copy button sits beside every value, so the username and the password go separately. Copied secrets are cleared from the clipboard after 30 seconds.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <h3>Its own PIN</h3>
+        <p>MboxY has a 4 to 6 digit PIN of its own, separate from your phone's lock, and it locks itself the moment you leave the app.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
+        <h3>Backup and restore</h3>
+        <p>Export your vault as a file, keep it wherever you like, and restore it on a new phone with your recovery key. Updates to the app keep your data.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 17a4 4 0 0 1 5 0"/><path d="M4 4l16 16"/></svg>
+        <h3>Offline by design</h3>
+        <p>MboxY works without internet. Your vault never leaves the phone, and it opts out of Android's cloud backups.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section safe" id="safe">
+  <div class="wrap split" style="align-items:start">
+    <div>
+      <h2>How your vault is protected.</h2>
+      <p>Strong locks matter more than big promises, so here is what actually happens when you open MboxY.</p>
+      <div class="honest">
+        <p><strong>The honest part.</strong> Because nothing is stored on a server, nobody can reset your PIN for you, including us. At setup you get a recovery key. Keep it somewhere safe that is not this phone.</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li><b>Your PIN is stretched.</b>It goes through Argon2id, a deliberately slow function, so guessing PINs is expensive.</li>
+      <li><b>A random master key opens the vault.</b>Your data is encrypted with AES-256-GCM, and any tampering is detected.</li>
+      <li><b>The phone's secure hardware joins in.</b>The key is sealed again with a key from the Android Keystore that cannot be copied off the device.</li>
+      <li><b>Guessing gets slower.</b>After a few wrong PINs, MboxY makes you wait, and the wait survives closing the app. Screenshots of the app are blocked.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap" style="max-width:780px">
+    <h2>Questions</h2>
+    <details><summary>Does MboxY need internet?</summary><p>No. It works fully offline, and your vault is never sent anywhere.</p></details>
+    <details><summary>I forgot my PIN. What now?</summary><p>Use "Forgot PIN" on the lock screen and enter your recovery key, then choose a new PIN. If you have lost both the PIN and the recovery key, nobody can recover the data, which is the price of keeping it off servers.</p></details>
+    <details><summary>How do I move to a new phone?</summary><p>Export a backup on the old phone, install MboxY on the new one, choose "Restore from backup" and enter your recovery key.</p></details>
+    <details><summary>Why not use my fingerprint?</summary><p>MboxY uses its own PIN on purpose, so it doesn't depend on your phone's lock or on anyone who can unlock your phone.</p></details>
+    <details><summary>Is it free?</summary><p>The plan is a free version with a limited number of cards and an optional upgrade for unlimited use. Details will be shared at launch.</p></details>
+    <details><summary>Is there an iPhone version?</summary><p>Not at the moment. MboxY is Android only.</p></details>
+    <details><summary>I found a bug or have an idea.</summary><p>Please email <a href="mailto:soldev.support@gmail.com?subject=MboxY%20feedback">soldev.support@gmail.com</a>. Never include your PIN, recovery key or passwords in a message.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>MboxY is made by SolDev, an independent developer in India.</p>
+    <p><a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="mailto:soldev.support@gmail.com?subject=MboxY%20feedback">soldev.support@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>

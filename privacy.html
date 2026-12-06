@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy | MboxY</title>
+<meta name="description" content="How MboxY handles your data: it stays on your phone, encrypted, and is never sent to any server.">
+<meta name="theme-color" content="#14233a">
+<link rel="icon" href="assets/icon-64.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="34" height="34">MboxY</a>
+    <nav aria-label="Main">
+      <a class="keep" href="./">Home</a>
+      <a class="keep" href="privacy.html">Privacy</a>
+      <a class="keep" href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+<!-- DRAFT: review before publishing. Not legal advice. Re-check every statement whenever the app changes (for example when purchases are added). -->
+<main id="main" class="doc"><div class="wrap">
+<h1>Privacy policy</h1>
+<p class="note">Last updated: December 2026. This policy covers the MboxY Android app.</p>
+
+<h2>The short version</h2>
+<p>MboxY is built to work fully offline. Your vault stays on your phone, encrypted. We run no servers for MboxY, ask you for no account, show no ads and use no analytics, so we never receive your passwords or anything else you store.</p>
+
+<h2>Who we are</h2>
+<p>MboxY is made by SolDev, an independent developer in India. You can reach us at <a href="mailto:soldev.support@gmail.com?subject=MboxY%20privacy">soldev.support@gmail.com</a>.</p>
+
+<h2>What MboxY keeps on your phone</h2>
+<ul>
+  <li><strong>Your vault:</strong> the sections, parts and cards you create. It is encrypted with AES-256-GCM. Your PIN is processed with Argon2id, and the result is protected again by a key held in the Android Keystore.</li>
+  <li><strong>Security state:</strong> the wrong-PIN counter and delay timer, which keep the lock working when you close the app.</li>
+  <li><strong>Reminder settings:</strong> the reminder period for each card and the schedule Android needs to show notifications. To show a notification while the app is closed, Android's scheduler holds the card's title in the app's private storage. Passwords and other values are never placed in notifications.</li>
+  <li><strong>Small preferences:</strong> for example which announcements you have already seen.</li>
+</ul>
+<p>All of this stays on your device. MboxY opts out of Android's cloud backup and device-to-device transfer, so Google does not receive a copy through them.</p>
+
+<h2>What we do not collect</h2>
+<p>We do not collect your name, email, location, contacts, device identifiers, usage statistics or crash reports. MboxY has no sign-up and no login to our servers, because there are none.</p>
+
+<h2>Permissions the app uses</h2>
+<ul>
+  <li><strong>Notifications:</strong> to remind you before a password expires. You can decline this and still use the in-app Reminders box.</li>
+  <li><strong>Exact alarms:</strong> so reminders arrive at the time you expect.</li>
+  <li><strong>Restart notice:</strong> so reminders are restored after your phone restarts.</li>
+</ul>
+
+<h2>Copying values</h2>
+<p>When you tap Copy, the value is placed on your phone's clipboard, marked as sensitive, and MboxY asks Android to clear it after about 30 seconds. While it is on the clipboard, other apps on your phone may be able to read it, depending on your Android version. Copy only when you need to.</p>
+
+<h2>Backups you create</h2>
+<p>Export creates a file that you choose where to save or share. It is encrypted and opens with your recovery key. We do not receive or keep copies. Anyone who has both the file and your recovery key can read the vault, so store them with care.</p>
+
+<h2>Paid plans</h2>
+<p>MboxY offers, or will offer, an optional paid plan. Purchases are handled entirely by Google Play. We do not see or store your payment details, and Google's own terms and privacy policy apply to the payment.</p>
+
+<h2>Your choices and deleting your data</h2>
+<p>Because the data exists only on your phone, you control it. Uninstalling MboxY or clearing its storage in Android settings deletes the vault from that phone. Export files you made stay wherever you saved them until you delete them. We hold no copy that we could delete for you.</p>
+
+<h2>Children</h2>
+<p>MboxY is not directed at children.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we will update the date above and, for meaningful changes, mention it in the app's Announcements.</p>
+
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:soldev.support@gmail.com?subject=MboxY%20privacy">soldev.support@gmail.com</a>. Please never send your PIN, recovery key or passwords.</p>
+</div></main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <p>MboxY is made by SolDev, an independent developer in India.</p>
+    <p><a href="privacy.html">Privacy</a> &nbsp; <a href="terms.html">Terms</a> &nbsp; <a href="mailto:soldev.support@gmail.com?subject=MboxY%20feedback">soldev.support@gmail.com</a></p>
+  </div>
+</footer>
+</body>
+</html>
