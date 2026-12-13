@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MboxY: an offline vault for passwords and PINs</title>
-<meta name="description" content="MboxY is a fully offline Android vault for passwords, card PINs and bank details. Its own PIN lock, no account, no cloud, no ads.">
+<title>MboxY: an offline vault for passwords, PINs and receipts</title>
+<meta name="description" content="MboxY is a fully offline Android vault for passwords, card PINs and bank details, with return and warranty reminders for your purchases. Its own PIN lock, no account, no cloud, no ads.">
 <meta name="theme-color" content="#14233a">
 <link rel="icon" href="assets/icon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/app.js" defer></script>
 </head>
@@ -20,6 +21,7 @@
     <nav aria-label="Main">
       <a href="#find">Search</a>
       <a href="#remind">Reminders</a>
+      <a href="#receipts">Receipts</a>
       <a href="#features">Features</a>
       <a href="#safe">Safety</a>
       <a href="#faq">FAQ</a>
@@ -34,7 +36,7 @@
   <div class="wrap">
     <div class="copy">
       <h1>Every password and PIN, in one box that stays on your phone.</h1>
-      <p>MboxY is an offline vault for logins, card PINs, bank details and all the account numbers you can never remember. There is no account to create, no cloud and no ads.</p>
+      <p>MboxY is an offline vault for logins, card PINs, bank details and all the account numbers you can never remember. It also keeps track of return windows and warranties, so a purchase never expires on you. There is no account to create, no cloud and no ads.</p>
       <div class="actions">
         <a class="btn btn-brass" href="#phone">Try the demo</a>
         <span class="btn btn-ghost" aria-disabled="true">Coming soon on Google Play</span>
@@ -61,15 +63,26 @@
 
           <!-- home -->
           <section class="scr" id="s-home" aria-label="Home screen" hidden>
-            <div class="bar"><span style="min-width:48px"></span><b>MboxY</b><button type="button" id="b-lock">Lock</button></div>
+            <div class="pg"><span></span><h3>MboxY</h3><span></span></div>
             <div class="body">
               <div class="mini">
                 <h4>Reminders</h4>
                 <div class="rem" id="rem">
                   <p>Office laptop expires tomorrow ! Update before it does !!</p>
-                  <button type="button" class="tick" id="tick" aria-label="Mark as done">&#10003;</button>
+                  <button type="button" class="tick" id="tick" aria-label="Mark password reminder as done">&#10003;</button>
                 </div>
               </div>
+              <div class="mini">
+                <h4>Give it a look</h4>
+                <div id="look"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- vault -->
+          <section class="scr" id="s-vault" aria-label="Vault" hidden>
+            <div class="pg"><span></span><h3>Vault</h3><span></span></div>
+            <div class="body">
               <div class="tiles">
                 <button type="button" class="tile" data-open="work"><b>Work</b><span>3 parts</span></button>
                 <button type="button" class="tile" data-open="finance"><b>Finance</b><span>4 parts</span></button>
@@ -81,9 +94,56 @@
 
           <!-- card -->
           <section class="scr" id="s-card" aria-label="Card screen" hidden>
-            <div class="bar"><button type="button" class="back" id="b-back" aria-label="Back">&#8249;</button><b id="card-section">Finance</b><span style="min-width:48px"></span></div>
+            <div class="pg"><button type="button" id="b-back" aria-label="Back">&#8249;</button><h3 id="card-section">Finance</h3><span></span></div>
             <div class="body" id="card-body"></div>
           </section>
+
+          <!-- receipts -->
+          <section class="scr" id="s-receipts" aria-label="Receipts" hidden>
+            <div class="pg"><span></span><h3>Receipts</h3><span></span></div>
+            <div class="body">
+              <div class="wrow" role="group" aria-label="Filter receipts">
+                <button type="button" class="wbtn" data-f="war" aria-pressed="false"><b id="n-war">0</b>Warranty</button>
+                <button type="button" class="wbtn" data-f="ret" aria-pressed="false"><b id="n-ret">0</b>Return</button>
+                <button type="button" class="wbtn" data-f="ren" aria-pressed="false"><b id="n-ren">0</b>Renewable</button>
+              </div>
+              <input class="rsearch" id="rq" type="search" placeholder="Search receipts" autocomplete="off" aria-label="Search receipts">
+              <div id="rlist"></div>
+            </div>
+          </section>
+
+          <!-- settings -->
+          <section class="scr" id="s-settings" aria-label="Settings" hidden>
+            <div class="pg"><span></span><h3>Settings</h3><span></span></div>
+            <div class="body">
+              <div class="sgroup">Backup</div>
+              <button type="button" class="srow" data-soon>Export backup</button>
+              <button type="button" class="srow" data-soon>Import backup</button>
+              <div class="sgroup">Security</div>
+              <button type="button" class="srow" data-soon>Change PIN</button>
+              <button type="button" class="srow" data-soon>Recovery key</button>
+              <button type="button" class="srow" id="b-lock">Lock now</button>
+              <div class="sgroup">Announcements</div>
+              <div class="mini" style="margin:0">Welcome to MboxY. Your data stays on this phone. Save your recovery key and export a backup now and then.</div>
+            </div>
+          </section>
+
+          <nav class="island" id="island" aria-label="Main sections" hidden>
+            <span class="pill" id="pill" aria-hidden="true"></span>
+            <button type="button" data-tab="home" aria-label="Home" title="Home">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>
+            </button>
+            <button type="button" data-tab="vault" aria-label="Vault" title="Vault">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="15" rx="2"/><circle cx="12" cy="11.5" r="3.2"/><path d="M12 8.3v1.4M12 13.3v1.4M8.8 11.5h1.4M13.8 11.5h1.4M7 19v1.5M17 19v1.5"/></svg>
+            </button>
+            <button type="button" data-tab="receipts" aria-label="Receipts" title="Receipts">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+            </button>
+            <button type="button" data-tab="settings" aria-label="Settings" title="Settings">
+              <!-- Gear outline adapted from Feather Icons (MIT licence) -->
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            </button>
+          </nav>
 
           <div class="dialog" id="dialog" hidden>
             <div role="alertdialog" aria-label="Confirm">
@@ -138,6 +198,36 @@
   </div>
 </section>
 
+<section class="section" id="receipts">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2>Returns and warranties, counted for you.</h2>
+        <p class="lead">Bought something with a 10 day return policy and a one year warranty? Add it to Receipts once. MboxY works out the dates and reminds you the day before each one ends.</p>
+        <p>Keep the photo of the bill, the warranty card as a PDF and the order link on the same card, so everything about one purchase is in one place. Three small counters on the Receipts page, Warranty, Return and Renewable, double as filters, and a search bar finds the rest.</p>
+        <p>A box called "Give it a look" on the home screen holds every deadline you haven't ticked off, even if you missed the notification.</p>
+      </div>
+      <div class="panel">
+        <p class="status" style="margin-top:0">When does my return window end?</p>
+        <div class="calc">
+          <label for="buy">Bought on<input id="buy" type="date"></label>
+          <label for="rdays">Return window (days)<input id="rdays" type="number" min="1" max="365" value="10" inputmode="numeric"></label>
+        </div>
+        <div class="when" id="rwhen" aria-live="polite"></div>
+        <div class="notif"><small>MboxY</small><span id="rmsg">Your item return window ends tomorrow ! Decide before it does !!</span></div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:56px">Add a purchase in seconds with Share</h3>
+    <p class="lead" style="max-width:62ch">Found the order page, the invoice PDF or the confirmation email in another app? Share it straight to MboxY. MboxY never reads your notifications or other apps, so you stay in control of what goes in.</p>
+    <ol class="steps light" style="max-width:640px;margin-top:22px">
+      <li><b>Share it</b>In any shopping app, browser or email, tap Share and choose MboxY.</li>
+      <li><b>Unlock</b>Enter your PIN. If the vault was locked, what you shared waits safely, encrypted, until you do.</li>
+      <li><b>Finish and save</b>MboxY starts the receipt with the name and links filled in. Add the return and warranty dates, then save.</li>
+    </ol>
+  </div>
+</section>
+
 <section class="section" id="features">
   <div class="wrap">
     <h2>Built for the details that actually need remembering.</h2>
@@ -159,6 +249,11 @@
         <p>A Copy button sits beside every value, so the username and the password go separately. Copied secrets are cleared from the clipboard after 30 seconds.</p>
       </li>
       <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+        <h3>Receipts with proof</h3>
+        <p>Attach photos, PDFs and links to a purchase. They are encrypted inside the app and never land in your gallery.</p>
+      </li>
+      <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
         <h3>Its own PIN</h3>
         <p>MboxY has a 4 to 6 digit PIN of its own, separate from your phone's lock, and it locks itself the moment you leave the app.</p>
@@ -166,12 +261,22 @@
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
         <h3>Backup and restore</h3>
-        <p>Export your vault as a file, keep it wherever you like, and restore it on a new phone with your recovery key. Updates to the app keep your data.</p>
+        <p>Export your vault as a file, with or without attachments, and restore it on a new phone with your recovery key. Updates to the app keep your data.</p>
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a14 14 0 0 1 18 0M6 13a9 9 0 0 1 12 0M9.5 17a4 4 0 0 1 5 0"/><path d="M4 4l16 16"/></svg>
         <h3>Offline by design</h3>
         <p>MboxY works without internet. Your vault never leaves the phone, and it opts out of Android's cloud backups.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V3m0 0-4 4m4-4 4 4"/></svg>
+        <h3>Share to MboxY</h3>
+        <p>Send an invoice, order page or photo from any app straight into a new receipt, without MboxY ever reading your other apps.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22z"/><path d="M18 16V11a6 6 0 0 0-12 0v5l-2 2h16z"/></svg>
+        <h3>Reminders that wait for you</h3>
+        <p>Miss a notification and the item stays in a box on the home screen until you tick it off.</p>
       </li>
     </ul>
   </div>
@@ -188,7 +293,7 @@
     </div>
     <ol class="steps">
       <li><b>Your PIN is stretched.</b>It goes through Argon2id, a deliberately slow function, so guessing PINs is expensive.</li>
-      <li><b>A random master key opens the vault.</b>Your data is encrypted with AES-256-GCM, and any tampering is detected.</li>
+      <li><b>A random master key opens the vault.</b>Your data is encrypted with AES-256-GCM, and any tampering is detected. Attachments are encrypted too.</li>
       <li><b>The phone's secure hardware joins in.</b>The key is sealed again with a key from the Android Keystore that cannot be copied off the device.</li>
       <li><b>Guessing gets slower.</b>After a few wrong PINs, MboxY makes you wait, and the wait survives closing the app. Screenshots of the app are blocked.</li>
     </ol>
@@ -199,6 +304,8 @@
   <div class="wrap" style="max-width:780px">
     <h2>Questions</h2>
     <details><summary>Does MboxY need internet?</summary><p>No. It works fully offline, and your vault is never sent anywhere.</p></details>
+    <details><summary>Does MboxY read my notifications or messages?</summary><p>No. MboxY doesn't read other apps' notifications, messages or files. To add a purchase quickly, you share it to MboxY yourself.</p></details>
+    <details><summary>Are my photos and PDFs safe?</summary><p>Attachments are encrypted and kept inside the app. They never appear in your gallery, and they are included in a backup only if you choose. MboxY uses Android's own photo and file pickers, so it doesn't need access to all your photos or files.</p></details>
     <details><summary>I forgot my PIN. What now?</summary><p>Use "Forgot PIN" on the lock screen and enter your recovery key, then choose a new PIN. If you have lost both the PIN and the recovery key, nobody can recover the data, which is the price of keeping it off servers.</p></details>
     <details><summary>How do I move to a new phone?</summary><p>Export a backup on the old phone, install MboxY on the new one, choose "Restore from backup" and enter your recovery key.</p></details>
     <details><summary>Why not use my fingerprint?</summary><p>MboxY uses its own PIN on purpose, so it doesn't depend on your phone's lock or on anyone who can unlock your phone.</p></details>

@@ -2,7 +2,7 @@
 
 Static pages for GitHub Pages. No build step, no trackers, no external fonts or scripts.
 
-Files: index.html, privacy.html, terms.html, 404.html, assets/ (style.css, app.js, icons), .nojekyll, robots.txt
+Files: index.html, privacy.html, terms.html, 404.html, assets/ (style.css, app.js, icons, fonts/Sora with its OFL licence), .nojekyll, robots.txt
 
 ## Publish
 1. Create a PUBLIC repo named `mboxy-site` and upload everything in this folder to the repo root.

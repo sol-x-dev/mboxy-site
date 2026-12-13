@@ -37,14 +37,15 @@
 <h2>What MboxY keeps on your phone</h2>
 <ul>
   <li><strong>Your vault:</strong> the sections, parts and cards you create. It is encrypted with AES-256-GCM. Your PIN is processed with Argon2id, and the result is protected again by a key held in the Android Keystore.</li>
+  <li><strong>Receipts and attachments:</strong> the purchase records you add (item names, purchase dates, and warranty, guarantee and return details), plus any photos, PDFs, files and links you attach. Files are encrypted and kept in the app's private storage. They are never added to your gallery or other shared storage.</li>
   <li><strong>Security state:</strong> the wrong-PIN counter and delay timer, which keep the lock working when you close the app.</li>
-  <li><strong>Reminder settings:</strong> the reminder period for each card and the schedule Android needs to show notifications. To show a notification while the app is closed, Android's scheduler holds the card's title in the app's private storage. Passwords and other values are never placed in notifications.</li>
+  <li><strong>Reminder settings:</strong> the reminder period for each card, the deadlines you set for each receipt, and the schedule Android needs to show notifications. To show a notification while the app is closed, Android's scheduler holds the card's or item's name in the app's private storage. Passwords and other values are never placed in notifications.</li>
   <li><strong>Small preferences:</strong> for example which announcements you have already seen.</li>
 </ul>
 <p>All of this stays on your device. MboxY opts out of Android's cloud backup and device-to-device transfer, so Google does not receive a copy through them.</p>
 
 <h2>What we do not collect</h2>
-<p>We do not collect your name, email, location, contacts, device identifiers, usage statistics or crash reports. MboxY has no sign-up and no login to our servers, because there are none.</p>
+<p>We do not collect your name, email, location, contacts, device identifiers, usage statistics or crash reports. MboxY has no sign-up and no login to our servers, because there are none. MboxY does not read notifications, messages or files from other apps.</p>
 
 <h2>Permissions the app uses</h2>
 <ul>
@@ -56,8 +57,15 @@
 <h2>Copying values</h2>
 <p>When you tap Copy, the value is placed on your phone's clipboard, marked as sensitive, and MboxY asks Android to clear it after about 30 seconds. While it is on the clipboard, other apps on your phone may be able to read it, depending on your Android version. Copy only when you need to.</p>
 
+<h2>Photos, files, links and sharing</h2>
+<ul>
+  <li><strong>Adding files:</strong> you choose what to attach using Android's own photo and file pickers or your phone's camera app. MboxY receives only the items you pick and does not scan your gallery or storage.</li>
+  <li><strong>Sharing to MboxY:</strong> if you share something from another app to MboxY, MboxY receives only what you shared. If the vault is locked at that moment, the shared content is held on your phone in encrypted form until you unlock and save it or discard it. Anything left over is deleted automatically after about 24 hours.</li>
+  <li><strong>Links:</strong> opening a saved link launches your browser, outside MboxY. That website's own privacy policy then applies.</li>
+</ul>
+
 <h2>Backups you create</h2>
-<p>Export creates a file that you choose where to save or share. It is encrypted and opens with your recovery key. We do not receive or keep copies. Anyone who has both the file and your recovery key can read the vault, so store them with care.</p>
+<p>Export creates a file that you choose where to save or share, with or without your attachments. It is encrypted and opens with your recovery key. We do not receive or keep copies. Anyone who has both the file and your recovery key can read the vault, so store them with care.</p>
 
 <h2>Paid plans</h2>
 <p>MboxY offers, or will offer, an optional paid plan. Purchases are handled entirely by Google Play. We do not see or store your payment details, and Google's own terms and privacy policy apply to the payment.</p>
