@@ -23,6 +23,7 @@
       <a href="#remind">Reminders</a>
       <a href="#receipts">Receipts</a>
       <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
       <a href="#safe">Safety</a>
       <a href="#faq">FAQ</a>
       <a class="keep" href="mailto:soldev.support@gmail.com?subject=MboxY%20feedback">Email us</a>
@@ -51,13 +52,13 @@
           <!-- lock -->
           <section class="scr" id="s-lock" aria-label="PIN screen">
             <h2 class="pin-title">MboxY</h2>
-            <p class="pin-msg" id="pin-msg" aria-live="polite">Enter any 4 to 6 digits</p>
+            <p class="pin-msg" id="pin-msg" aria-live="polite">Enter your 4-digit PIN</p>
             <div class="dots" id="dots" aria-hidden="true"></div>
             <div class="pad" id="pad">
               <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
               <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
               <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
-              <button type="button" data-k="del" aria-label="Delete">&#9003;</button><button type="button" data-k="0">0</button><button type="button" data-k="ok">OK</button>
+              <button type="button" class="soft" data-k="forgot">Forgot PIN?</button><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Delete last digit">&#9003;</button>
             </div>
           </section>
 
@@ -73,8 +74,17 @@
                 </div>
               </div>
               <div class="mini">
+                <h4>Your vault</h4>
+                <p style="margin:0;max-width:none">3 sections &middot; 12 parts &middot; 27 cards</p>
+              </div>
+              <div class="mini">
                 <h4>Give it a look</h4>
                 <div id="look"></div>
+              </div>
+              <div class="mini">
+                <h4>Recently opened</h4>
+                <button type="button" class="recent" data-open="finance">ICICI debit card<span>Finance</span></button>
+                <button type="button" class="recent" data-open="work">Office laptop<span>Work</span></button>
               </div>
             </div>
           </section>
@@ -151,6 +161,7 @@
               <button type="button" class="yes" id="d-yes">Yes</button><button type="button" id="d-no">No</button>
             </div>
           </div>
+          <div class="box" id="box" aria-hidden="true" hidden></div>
           <div class="toast" id="toast" role="status"></div>
         </div>
       </div>
@@ -256,7 +267,7 @@
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
         <h3>Its own PIN</h3>
-        <p>MboxY has a 4 to 6 digit PIN of its own, separate from your phone's lock, and it locks itself the moment you leave the app.</p>
+        <p>MboxY has a 4-digit PIN of its own, separate from your phone's lock, and it locks itself the moment you leave the app.</p>
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 19h16"/></svg>
@@ -300,6 +311,44 @@
   </div>
 </section>
 
+<section class="section" id="pricing">
+  <div class="wrap" style="max-width:980px">
+    <h2>Simple pricing</h2>
+    <p class="lead">Start free. Pay only if you need more room, and never lose access to your own data.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="price">&#8377;0</p>
+        <ul>
+          <li>10 cards and 5 receipts</li>
+          <li>Full security, backup and export</li>
+          <li>Return and warranty reminders</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3>Monthly</h3>
+        <p class="price">&#8377;49<small> / month</small></p>
+        <ul>
+          <li>Unlimited cards and receipts</li>
+          <li>Cancel any time in Google Play</li>
+          <li>If it ends, you can still read, copy and export everything</li>
+        </ul>
+      </div>
+      <div class="plan best">
+        <span class="tag">Early-bird</span>
+        <h3>Lifetime</h3>
+        <p class="price">&#8377;99 <s>&#8377;149</s></p>
+        <ul>
+          <li>Unlimited cards and receipts, for good</li>
+          <li>Pay once, no renewals</li>
+          <li>Early-bird price for a limited time after launch</li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">Prices are shown for India. In other countries Google Play shows the price in your own currency. Purchases are handled by Google Play.</p>
+  </div>
+</section>
+
 <section class="section" id="faq">
   <div class="wrap" style="max-width:780px">
     <h2>Questions</h2>
@@ -309,7 +358,7 @@
     <details><summary>I forgot my PIN. What now?</summary><p>Use "Forgot PIN" on the lock screen and enter your recovery key, then choose a new PIN. If you have lost both the PIN and the recovery key, nobody can recover the data, which is the price of keeping it off servers.</p></details>
     <details><summary>How do I move to a new phone?</summary><p>Export a backup on the old phone, install MboxY on the new one, choose "Restore from backup" and enter your recovery key.</p></details>
     <details><summary>Why not use my fingerprint?</summary><p>MboxY uses its own PIN on purpose, so it doesn't depend on your phone's lock or on anyone who can unlock your phone.</p></details>
-    <details><summary>Is it free?</summary><p>The plan is a free version with a limited number of cards and an optional upgrade for unlimited use. Details will be shared at launch.</p></details>
+    <details><summary>Is it free?</summary><p>Yes, to start. The free version holds 10 cards and 5 receipts, with all the security, backup and export features. If you need more, Monthly (&#8377;49) gives unlimited use while it lasts, and Lifetime (&#8377;149, early-bird &#8377;99 for a limited time) is a one-time purchase. If a paid plan ends, you can still open, copy and export everything.</p></details>
     <details><summary>Is there an iPhone version?</summary><p>Not at the moment. MboxY is Android only.</p></details>
     <details><summary>I found a bug or have an idea.</summary><p>Please email <a href="mailto:soldev.support@gmail.com?subject=MboxY%20feedback">soldev.support@gmail.com</a>. Never include your PIN, recovery key or passwords in a message.</p></details>
   </div>

@@ -116,23 +116,46 @@
       });
     });
 
-    // lock screen
-    var pin = '', dots = $('#dots'), msg = $('#pin-msg');
+    // lock screen: 4 digits, no OK button, box-opening reveal
+    var pin = '', busy = false, dots = $('#dots'), msg = $('#pin-msg'), box = $('#box');
     var drawDots = function () {
-      var h = ''; for (var i = 0; i < 6; i++) h += '<i class="' + (i < pin.length ? 'on' : '') + '"></i>';
+      var h = ''; for (var i = 0; i < 4; i++) h += '<i class="' + (i < pin.length ? 'on' : '') + '"></i>';
       dots.innerHTML = h;
     };
     drawDots();
+    var openBox = function () {
+      busy = true;
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      renderLook(); show('home', null); island.hidden = true;
+      pill.style.setProperty('--i', 0);
+      $$('[data-tab]').forEach(function (b) { if (b.dataset.tab === 'home') b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+      var home = scr.home;
+      var done = function () { box.hidden = true; box.innerHTML = ''; island.hidden = false; busy = false; pin = ''; drawDots(); msg.textContent = 'Enter your 4-digit PIN'; };
+      if (reduce || !home.animate) { done(); return; }
+      box.innerHTML = ''; box.hidden = false;
+      var dirs = { 't': 'translateY(-60%)', 'r': 'translateX(60%)', 'b': 'translateY(60%)', 'l': 'translateX(-60%)' };
+      var anims = [];
+      Object.keys(dirs).forEach(function (k) {
+        var f = document.createElement('div'); f.className = 'flap f-' + k;
+        var c = scr.lock.cloneNode(true); c.removeAttribute('id'); c.hidden = false;
+        $$('[id]', c).forEach(function (n) { n.removeAttribute('id'); });
+        f.appendChild(c); box.appendChild(f);
+        anims.push(f.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(0,0) scale(1)', opacity: 1, offset: .1 }, { transform: dirs[k], opacity: .25 }], { duration: 760, easing: 'cubic-bezier(.4,0,.35,1)', fill: 'forwards' }));
+      });
+      var g = document.createElement('div'); g.className = 'glow'; box.appendChild(g);
+      g.animate([{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 0 }], { duration: 760, easing: 'ease-out', fill: 'forwards' });
+      var ha = home.animate([{ transform: 'scale(.55)', opacity: .4 }, { transform: 'scale(1)', opacity: 1 }], { duration: 760, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      ha.onfinish = done;
+      setTimeout(function () { if (busy) done(); }, 2000);
+    };
     $('#pad').addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
+      var b = e.target.closest('button'); if (!b || busy) return;
       var k = b.dataset.k;
+      if (k === 'forgot') { toast('Forgot PIN asks for your recovery key'); return; }
       if (k === 'del') pin = pin.slice(0, -1);
-      else if (k === 'ok') {
-        if (pin.length >= 4) { pin = ''; drawDots(); msg.textContent = 'Enter any 4 to 6 digits'; renderLook(); show('home', 'home'); return; }
-        dots.classList.remove('shake'); void dots.offsetWidth; dots.classList.add('shake');
-        msg.textContent = 'A PIN needs at least 4 digits';
-      } else if (pin.length < 6) { pin += k; msg.textContent = 'Enter any 4 to 6 digits'; }
+      else if (pin.length < 4) pin += k;
       drawDots();
+      if (pin.length === 4) { busy = true; setTimeout(function () { busy = false; openBox(); }, 140); }
     });
     $('#b-lock').addEventListener('click', function () { show('lock'); });
 
